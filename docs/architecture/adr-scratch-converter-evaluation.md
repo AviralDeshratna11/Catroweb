@@ -77,7 +77,7 @@ __init_sprites` restores each sprite's position, size, direction, costume and vi
   between conversions, default 5). It is idempotent: converted projects are not picked up again, and projects
   Scratch no longer serves keep their old copy.
 - **Keyboard:** every key a project uses gets an on-screen button sprite that sets the key's variable and broadcasts
-  the key.
+  the key. The browser player finds these buttons by their names (`player/`, `Keyboard`) and lets real keys press them.
 - **Scratch 2** projects (not saved since 2019) are translated to the Scratch 3 shape first (`Scratch2Project`, a
   port of scratch-vm's `sb2.js`), then converted like any other.
 

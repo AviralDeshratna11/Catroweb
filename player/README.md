@@ -131,6 +131,9 @@ Other pieces:
   that class only); `Vibrator` is `navigator.vibrate`, and the vibrate brick finds Catroid's `VibrationManager` through
   `WebCompat.vibrationStage`. `WebLauncher` starts only what the project needs (`getRequiredResources`), so the browser
   asks for no permission a project does not use; iPhones ask for motion in the start click.
+- Keyboard: converted Scratch projects have an on-screen button for each key they use. `Keyboard` finds those buttons
+  by the names share's converter gives them and lets the computer's keys do the same, also in projects converted
+  before; `scripts/keyboard_check.py` presses real keys in a two-player game.
 - Colour sensors: "touching color", "color touches color" and "color at x y" draw the stage into a small frame buffer
   through a camera whose viewport Catroid never sizes in projects that are not stretched (`MAXIMIZE`, like converted
   Scratch projects), so nothing was drawn and they never matched. `Rewrite` redirects that viewport's `apply` in

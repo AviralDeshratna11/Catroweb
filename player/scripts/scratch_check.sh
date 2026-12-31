@@ -35,3 +35,4 @@ kill $SERVER
 
 serve $OUT/stage
 (cd scripts && python3 scratch_check.py "$CHROME" "http://127.0.0.1:$PORT" $(ls ../$OUT/stage/project-files))
+python3 scripts/keyboard_check.py "$CHROME" "http://127.0.0.1:$PORT/?autostart#space-ping-pong"

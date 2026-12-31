@@ -96,6 +96,7 @@ public class WebLauncher {
 		projectManager.setCurrentProject(project);
 		projectManager.setCurrentlyPlayingScene(project.getDefaultScene());
 		startSensors(resources);
+		Keyboard keyboard = new Keyboard(project);
 		project.getDirectory().mkdirs(); // the device variables and lists bricks save there, in memory for this play
 		org.catrobat.catroid.common.Constants.EXTERNAL_STORAGE_ROOT_EXPORT_DIRECTORY.mkdirs(); // and the file bricks here
 		// The canvas takes the project's aspect ratio, fitted into the window in device pixels (at most 2 per CSS pixel
@@ -166,6 +167,7 @@ public class WebLauncher {
 					SensorHandler.timerReferenceValue = SystemClock.uptimeMillis();
 					reloadProject(null);
 				}
+				keyboard.beforeFrame();
 				super.render();
 				if (restart) {
 					setPaused(false);
